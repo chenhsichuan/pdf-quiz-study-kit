@@ -1,0 +1,152 @@
+{
+  "title": "Python 與 AI 基礎練習範例題庫",
+  "subtitle": "範例示範｜含原 PDF 註解標籤、勘誤提示、程式碼區塊與多星號篩選",
+  "questions": [
+    {
+      "id": "TF-1",
+      "section": "TF",
+      "section_label": "是非題",
+      "section_title": "第一部分：是非題",
+      "q_num": 1,
+      "answer": "O",
+      "items": [
+        {
+          "kind": "prose",
+          "text": "在 Python 中，使用 with open(...) 語法開啟檔案時，即使區塊內發生例外錯誤，系統仍會自動關閉檔案資源。"
+        }
+      ],
+      "notes": "此敘述正確。with 敘述採用 Context Manager（上下文管理器）協定，會在離開區塊時自動呼叫 __exit__() 釋放檔案控制代碼，避免資源洩漏。",
+      "is_orig_note": true,
+      "starred": false,
+      "star_count": 0
+    },
+    {
+      "id": "TF-2",
+      "section": "TF",
+      "section_label": "是非題",
+      "section_title": "第一部分：是非題",
+      "q_num": 2,
+      "answer": "O",
+      "items": [
+        {
+          "kind": "prose",
+          "text": "JSON 格式中的字典（Object）鍵值可以同時使用單引號或雙引號包覆。"
+        }
+      ],
+      "notes": "依 RFC 8259 標準規範，JSON 字串與鍵名必須嚴格使用雙引號 \"...\" 包覆，不允許單引號 '...'。\n\n【題庫答案勘誤提醒】本題原題庫標示為 O，但依標準 JSON 語法規範實務上應為 X。",
+      "is_orig_note": false,
+      "starred": true,
+      "star_count": 1
+    },
+    {
+      "id": "SC-1",
+      "section": "SC",
+      "section_label": "單選題",
+      "section_title": "第二部分：單選題",
+      "q_num": 1,
+      "answer": "2",
+      "items": [
+        {
+          "kind": "prose",
+          "text": "執行下列 Python 程式碼後，終端機輸出的結果為何？"
+        },
+        {
+          "kind": "code",
+          "text": "nums = [10, 20, 30, 40]"
+        },
+        {
+          "kind": "code",
+          "text": "res = [x * 2 for x in nums if x > 15]"
+        },
+        {
+          "kind": "code",
+          "text": "print(res)"
+        },
+        {
+          "kind": "option",
+          "text": "1. [20, 40, 60, 80]"
+        },
+        {
+          "kind": "option",
+          "text": "2. [40, 60, 80]"
+        },
+        {
+          "kind": "option",
+          "text": "3. [20, 30, 40]"
+        },
+        {
+          "kind": "option",
+          "text": "4. [30, 60, 80]"
+        }
+      ],
+      "notes": "正確答案為 2.（[40, 60, 80]）。列表生成式先以 if x > 15 篩選出 20、30、40，再逐一乘以 2 得到 [40, 60, 80]。\n\n其餘選項：1. 未過濾 10；3. 未乘以 2；4. 計算錯誤。",
+      "is_orig_note": false,
+      "starred": true,
+      "star_count": 1
+    },
+    {
+      "id": "MC-1",
+      "section": "MC",
+      "section_label": "複選題",
+      "section_title": "第三部分：複選題",
+      "q_num": 1,
+      "answer": "1,3",
+      "items": [
+        {
+          "kind": "prose",
+          "text": "下列哪兩項屬於監督式學習（Supervised Learning）的典型任務？（選擇兩項）"
+        },
+        {
+          "kind": "option",
+          "text": "1. 根據房屋坪數與地段預測成交價格（迴歸）"
+        },
+        {
+          "kind": "option",
+          "text": "2. 依據消費紀錄將顧客自動分群（分群）"
+        },
+        {
+          "kind": "option",
+          "text": "3. 判斷電子郵件是否為垃圾信件（分類）"
+        },
+        {
+          "kind": "option",
+          "text": "4. 透過主成分分析壓縮資料維度（降維）"
+        }
+      ],
+      "notes": "正確答案為 1, 3。迴歸（預測連續數值）與分類（預測離散類別）在訓練時皆須提供標註答案（Label），屬於監督式學習。\n\n2. 分群與 4. 降維不需預先標註答案，屬於非監督式學習。",
+      "is_orig_note": false,
+      "starred": true,
+      "star_count": 2
+    },
+    {
+      "id": "SUP-1",
+      "section": "SUP",
+      "section_label": "組合是非題",
+      "section_title": "第四部分：組合是非題",
+      "q_num": 1,
+      "answer": "1.否\n2.是\n3.否",
+      "items": [
+        {
+          "kind": "prose",
+          "text": "關於前端網頁離線互動設計，請判定以下三項陳述："
+        },
+        {
+          "kind": "prose",
+          "text": "（　）單一 HTML 檔案一定必須連接外部 CDN 才能使用 CSS 樣式。"
+        },
+        {
+          "kind": "prose",
+          "text": "（　）使用 localStorage 可以在瀏覽器重新整理後保留使用者的標記紀錄。"
+        },
+        {
+          "kind": "prose",
+          "text": "（　）純文字表格在 Microsoft Word 中支援原生滑鼠懸停自動顯示與隱藏文字。"
+        }
+      ],
+      "notes": "正確答案為 1. 否 / 2. 是 / 3. 否。\n\n1. 否：將 CSS 與 JavaScript 內嵌於 HTML 即可 100% 離線執行。\n2. 是：localStorage 可在瀏覽器本機保存鍵值資料，重開檔案仍可自動讀取。\n3. 否：Microsoft Word 不支援原生滑鼠移入變色事件，需轉為 HTML 才能實現流暢懸停效果。",
+      "is_orig_note": false,
+      "starred": false,
+      "star_count": 0
+    }
+  ]
+}

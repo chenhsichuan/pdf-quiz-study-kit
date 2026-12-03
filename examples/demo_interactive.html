@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python 與 AI 基礎練習範例題庫｜互動刷題詳解版</title>
+<script id="saved-stars-data" type="application/json">{"savedAt":0,"defaultStars":{"TF-2":1,"SC-1":1,"MC-1":2},"stars":{"TF-2":1,"SC-1":1,"MC-1":2}}</script>
+<style>
+  :root { --navy:#1F4E79; --navy-dark:#163A5A; --bg:#F4F7FA; --card:#FFF; --border:#DCE3EC; --text:#1A202C; --muted:#5A6778; --star:#C00000; --star-bg:#FFF9F9; --orig-bg:#F0F7FF; --amber-bg:#FFFBEB; --amber-border:#D97706; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  .page-header { background:linear-gradient(135deg,#1F4E79 0%,#2B6CB0 100%); color:#fff; padding:20px 28px 16px; }
+  .page-header h1 { margin:0 0 6px; font-size:22px; }
+  .page-header p { margin:0; font-size:13.5px; opacity:.92; }
+  .toolbar { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.97); backdrop-filter:blur(6px); border-bottom:1px solid var(--border); box-shadow:0 2px 8px rgba(15,23,42,.06); padding:10px 24px; }
+  .toolbar-row { max-width:1460px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .btn-group { display:inline-flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .btn { appearance:none; border:1px solid var(--border); background:#fff; color:var(--text); padding:6px 11px; border-radius:7px; font-size:13px; font-family:inherit; font-weight:600; cursor:pointer; transition:all .15s ease; white-space:nowrap; }
+  .btn:hover { border-color:#93B4D7; background:#F0F6FC; }
+  .btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .btn.star-btn.active { background:var(--star); border-color:var(--star); color:#fff; }
+  .btn.toggle-btn.active { background:#0F766E; border-color:#0F766E; color:#fff; }
+  .btn.save-btn { background:#EFF6FF; border-color:#93C5FD; color:#1E40AF; }
+  .btn.save-btn:hover { background:#DBEAFE; border-color:#60A5FA; }
+  .search-wrap { position:relative; display:inline-flex; align-items:center; flex:1 1 180px; max-width:260px; }
+  .search-input { width:100%; padding:6px 28px 6px 10px; border:1px solid var(--border); border-radius:7px; font-size:13px; font-family:inherit; outline:none; }
+  .search-input:focus { border-color:var(--navy); box-shadow:0 0 0 2px rgba(31,78,121,.15); }
+  .search-clear { position:absolute; right:6px; background:none; border:none; color:var(--muted); font-size:15px; cursor:pointer; display:none; padding:2px 5px; }
+  .search-clear.visible { display:inline-block; }
+  .status-bar { max-width:1460px; margin:6px auto 0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); }
+  .status-count strong { color:var(--navy); }
+  .save-toast { color:#0F766E; font-weight:600; margin-left:8px; }
+  .main-wrap { max-width:1460px; margin:16px auto 40px; padding:0 18px; }
+  .table-card { background:var(--card); border:1px solid var(--border); border-radius:10px; box-shadow:0 4px 16px rgba(15,23,42,.05); overflow-x:auto; }
+  table.quiz-table { width:100%; border-collapse:collapse; table-layout:fixed; min-width:920px; }
+  col.col-num { width:94px; } col.col-ans { width:128px; } col.col-q { width:50%; } col.col-note { width:auto; }
+  thead th { background:var(--navy); color:#fff; font-size:14px; font-weight:700; padding:11px 10px; text-align:center; border-right:1px solid rgba(255,255,255,.18); }
+  thead th:last-child { border-right:none; }
+  tr.sec-divider td { background:#E8F0F8; color:var(--navy-dark); font-size:15px; font-weight:700; padding:10px 14px; border-top:2px solid #B6CBE0; border-bottom:1px solid var(--border); }
+  tr.q-row td { border-bottom:1px solid var(--border); border-right:1px solid var(--border); vertical-align:top; padding:12px 13px; }
+  tr.q-row td:last-child { border-right:none; }
+  tr.q-row:hover { background:#FAFBFD; }
+  tr.q-row.is-starred td.num-td { border-left:4px solid var(--star); background:var(--star-bg); }
+  tr.q-row.hidden-row, tr.sec-divider.hidden-row { display:none; }
+  td.num-td { text-align:center; vertical-align:middle!important; font-weight:700; color:var(--navy); font-size:15px; padding:10px 6px!important; }
+  .num-btn { appearance:none; background:transparent; border:1px solid transparent; border-radius:6px; padding:3px 5px; font-family:inherit; font-size:15px; font-weight:700; color:var(--navy); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+  .num-btn:hover { background:#EFF6FF; border-color:#BFDBFE; }
+  tr.q-row.is-starred .num-btn:hover { background:#FEE2E2; border-color:#FCA5A5; }
+  .star-mark { color:var(--star); font-weight:800; margin-right:1px; letter-spacing:-.5px; }
+  .sec-tag { margin-top:2px; font-size:11px; font-weight:500; color:var(--muted); }
+  .star-actions { margin-top:5px; display:flex; justify-content:center; gap:4px; }
+  tr.q-row:not(.is-starred) .star-actions { display:none; }
+  .star-dec, .star-clear { appearance:none; border:1px solid #E2E8F0; background:#fff; color:#64748B; border-radius:4px; font-size:11px; line-height:1; padding:2px 6px; cursor:pointer; font-family:inherit; font-weight:700; }
+  .star-dec:hover { background:#FEF2F2; border-color:#FCA5A5; color:var(--star); }
+  .star-clear:hover { background:#DC2626; border-color:#DC2626; color:#fff; }
+  td.ans-td { text-align:center; vertical-align:middle!important; padding:10px 8px!important; }
+  .reveal-box { position:relative; border-radius:8px; cursor:pointer; outline:none; transition:background-color .15s ease,border-color .15s ease; }
+  .ans-box { min-height:46px; display:flex; align-items:center; justify-content:center; border:1px dashed #CBD5E1; background:#F8FAFC; padding:7px 8px; }
+  .ans-hint { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:12px; color:#64748B; font-weight:600; user-select:none; pointer-events:none; transition:opacity .12s ease; }
+  .ans-val { display:block; text-align:center; font-size:14.5px; line-height:1.4; font-weight:800; color:var(--navy-dark); opacity:0; filter:blur(6px); user-select:none; transition:opacity .14s ease,filter .14s ease; }
+  .pin-dot { position:absolute; top:3px; right:5px; font-size:9px; color:#0F766E; opacity:0; }
+  .ans-box:hover, .ans-box.pinned, body.show-all-answers .ans-box { background:#EFF6FF; border-style:solid; border-color:#93C5FD; }
+  .ans-box:hover .ans-hint, .ans-box.pinned .ans-hint, body.show-all-answers .ans-box .ans-hint { opacity:0; }
+  .ans-box:hover .ans-val, .ans-box.pinned .ans-val, body.show-all-answers .ans-box .ans-val { opacity:1; filter:none; user-select:text; }
+  .ans-box.pinned .pin-dot { opacity:1; }
+  td.note-td.is-orig-note { background:var(--orig-bg); }
+  .note-box { min-height:54px; padding:8px 10px; border:1px dashed #CBD5E1; background:rgba(248,250,252,.7); }
+  .note-td.is-orig-note .note-box { background:rgba(237,245,252,.85); border-color:#BFDBFE; }
+  .note-hint { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; color:#64748B; text-align:center; padding:8px; user-select:none; z-index:2; transition:opacity .14s ease; }
+  .note-val { font-size:13.5px; color:#1F2937; opacity:.06; filter:blur(5px); user-select:none; transition:opacity .16s ease,filter .16s ease; }
+  .note-box:hover, .note-box.pinned, body.show-all-notes .note-box { border-style:solid; border-color:#CBD5E1; background:#fff; }
+  .note-td.is-orig-note .note-box:hover, .note-td.is-orig-note .note-box.pinned, body.show-all-notes .note-td.is-orig-note .note-box { background:var(--orig-bg); border-color:#93C5FD; }
+  .note-box:hover .note-hint, .note-box.pinned .note-hint, body.show-all-notes .note-box .note-hint { opacity:0; pointer-events:none; }
+  .note-box:hover .note-val, .note-box.pinned .note-val, body.show-all-notes .note-box .note-val { opacity:1; filter:none; user-select:text; }
+  .orig-badge { display:inline-block; font-size:11px; font-weight:700; color:#1E40AF; background:#DBEAFE; padding:1px 7px; border-radius:999px; margin-bottom:6px; }
+  .note-p { margin:0 0 8px; } .note-p:last-child { margin-bottom:0; }
+  .errata-callout { margin-top:6px; padding:8px 10px; background:var(--amber-bg); border-left:4px solid var(--amber-border); border-radius:4px; color:#78350F; font-size:13px; }
+  .q-prose { margin:0 0 8px; font-size:14.5px; }
+  .q-opt { margin:4px 0; padding-left:4px; font-size:14px; }
+  .q-code { margin:8px 0 10px; padding:10px 12px; background:#F1F5F9; border:1px solid #E2E8F0; border-radius:6px; font-family:Consolas,"Courier New",monospace; font-size:13px; line-height:1.45; overflow-x:auto; white-space:pre; color:#0F172A; }
+  .q-img-wrap { margin:8px 0; text-align:center; } .q-img { max-width:100%; height:auto; border:1px solid var(--border); border-radius:6px; }
+  .empty-state { display:none; text-align:center; padding:36px 16px; color:var(--muted); font-size:15px; } .empty-state.visible { display:block; }
+  @media print { .toolbar,.star-actions,.ans-hint,.note-hint,.pin-dot { display:none!important; } .ans-val,.note-val { opacity:1!important; filter:none!important; } .table-card { box-shadow:none; border:none; } }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1>Python 與 AI 基礎練習範例題庫｜互動刷題詳解版</h1>
+  <p>5 題原創示範｜支援懸停看答案與點擊加星號｜共 5 題（含 <span id="headerStarCount">3</span> 題 * 重點星號題）</p>
+</header>
+<div class="toolbar">
+  <div class="toolbar-row">
+    <div class="btn-group" id="secFilters"><button type="button" class="btn active" data-sec="ALL">全部 (5)</button><button type="button" class="btn" data-sec="TF">是非題 (2)</button><button type="button" class="btn" data-sec="SC">單選題 (1)</button><button type="button" class="btn" data-sec="MC">複選題 (1)</button><button type="button" class="btn" data-sec="SUP">組合是非題 (1)</button></div>
+    <div class="btn-group">
+      <button type="button" class="btn star-btn" id="btnStarOnly">★ 僅顯示重點星號題 (<span id="starFilterCount">3</span>)</button>
+      <button type="button" class="btn star-btn" id="btnMultiStarOnly" title="只顯示標記 2 顆以上星號的題目">★★+ (<span id="multiStarCount">1</span>)</button>
+    </div>
+    <div class="search-wrap">
+      <input type="text" class="search-input" id="searchInput" placeholder="搜尋題號、關鍵字或詳解...">
+      <button type="button" class="search-clear" id="searchClear" title="清除搜尋">✕</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn toggle-btn" id="btnShowAllAns">顯示全部答案</button>
+      <button type="button" class="btn toggle-btn" id="btnShowAllNotes">顯示全部說明</button>
+      <button type="button" class="btn" id="btnResetPins">重置固定項目</button>
+      <button type="button" class="btn save-btn" id="btnSaveHtml">💾 保存進度到 HTML 檔</button>
+      <button type="button" class="btn" id="btnResetStars">↺ 還原預設星號</button>
+    </div>
+  </div>
+  <div class="status-bar">
+    <div class="status-count">目前顯示：<strong id="visibleCount">5</strong> / 5 題 <span class="save-toast" id="saveToast"></span></div>
+    <div>操作提示：<strong>點題號</strong>可累加星號（右鍵或按 <code>−</code> 減星，<code>✕</code> 取消）；<strong>移入</strong>「答案／說明」即顯示，點擊可固定。</div>
+  </div>
+</div>
+<main class="main-wrap">
+  <div class="table-card">
+    <table class="quiz-table">
+      <colgroup><col class="col-num"><col class="col-ans"><col class="col-q"><col class="col-note"></colgroup>
+      <thead><tr><th>題號</th><th>答案</th><th>題目</th><th>說明</th></tr></thead>
+      <tbody id="quizBody"><tr class="sec-divider" data-sec-header="TF"><td colspan="4">第一部分：是非題</td></tr><tr class="q-row" data-qid="TF-1" data-sec="TF" data-starred="false" data-star-count="0" data-search="tf-1 1 是非題 在 python 中，使用 with open(...) 語法開啟檔案時，即使區塊內發生例外錯誤，系統仍會自動關閉檔案資源。 此敘述正確。with 敘述採用 context manager（上下文管理器）協定，會在離開區塊時自動呼叫 __exit__() 釋放檔案控制代碼，避免資源洩漏。">
+  <td class="num-td"><button type="button" class="num-btn" title="點一下 +1 星號；右鍵 -1 星號"><span class="star-mark"></span><span class="q-num">1</span></button><div class="sec-tag">是非題</div><div class="star-actions"><button type="button" class="star-dec" title="減少 1 顆星號" aria-label="減少星號">−</button><button type="button" class="star-clear" title="取消此題所有星號" aria-label="取消全部星號">✕</button></div></td>
+  <td class="ans-td"><div class="reveal-box ans-box" tabindex="0" role="button" aria-label="顯示或隱藏答案"><span class="reveal-hint ans-hint">移入看答案</span><span class="reveal-val ans-val">O</span><span class="pin-dot" title="已固定顯示">●</span></div></td>
+  <td class="q-td"><p class="q-prose">在 Python 中，使用 with open(...) 語法開啟檔案時，即使區塊內發生例外錯誤，系統仍會自動關閉檔案資源。</p></td>
+  <td class="note-td is-orig-note"><div class="reveal-box note-box" tabindex="0" role="button" aria-label="顯示或隱藏說明"><div class="reveal-hint note-hint">移入看詳解（點擊可固定）</div><div class="reveal-val note-val"><span class="orig-badge">原 PDF 註解</span>
+<p class="note-p">此敘述正確。with 敘述採用 Context Manager（上下文管理器）協定，會在離開區塊時自動呼叫 __exit__() 釋放檔案控制代碼，避免資源洩漏。</p></div></div></td>
+</tr><tr class="q-row is-starred" data-qid="TF-2" data-sec="TF" data-starred="true" data-star-count="1" data-search="tf-2 2 是非題 json 格式中的字典（object）鍵值可以同時使用單引號或雙引號包覆。 依 rfc 8259 標準規範，json 字串與鍵名必須嚴格使用雙引號 &quot;...&quot; 包覆，不允許單引號 &#x27;...&#x27;。
+
+【題庫答案勘誤提醒】本題原題庫標示為 o，但依標準 json 語法規範實務上應為 x。">
+  <td class="num-td"><button type="button" class="num-btn" title="點一下 +1 星號；右鍵 -1 星號"><span class="star-mark">*</span><span class="q-num">2</span></button><div class="sec-tag">是非題</div><div class="star-actions"><button type="button" class="star-dec" title="減少 1 顆星號" aria-label="減少星號">−</button><button type="button" class="star-clear" title="取消此題所有星號" aria-label="取消全部星號">✕</button></div></td>
+  <td class="ans-td"><div class="reveal-box ans-box" tabindex="0" role="button" aria-label="顯示或隱藏答案"><span class="reveal-hint ans-hint">移入看答案</span><span class="reveal-val ans-val">O</span><span class="pin-dot" title="已固定顯示">●</span></div></td>
+  <td class="q-td"><p class="q-prose">JSON 格式中的字典（Object）鍵值可以同時使用單引號或雙引號包覆。</p></td>
+  <td class="note-td"><div class="reveal-box note-box" tabindex="0" role="button" aria-label="顯示或隱藏說明"><div class="reveal-hint note-hint">移入看詳解（點擊可固定）</div><div class="reveal-val note-val"><p class="note-p">依 RFC 8259 標準規範，JSON 字串與鍵名必須嚴格使用雙引號 &quot;...&quot; 包覆，不允許單引號 &#x27;...&#x27;。</p>
+<div class="errata-callout">【題庫答案勘誤提醒】本題原題庫標示為 O，但依標準 JSON 語法規範實務上應為 X。</div></div></div></td>
+</tr><tr class="sec-divider" data-sec-header="SC"><td colspan="4">第二部分：單選題</td></tr><tr class="q-row is-starred" data-qid="SC-1" data-sec="SC" data-starred="true" data-star-count="1" data-search="sc-1 1 單選題 執行下列 python 程式碼後，終端機輸出的結果為何？ nums = [10, 20, 30, 40] res = [x * 2 for x in nums if x &gt; 15] print(res) 1. [20, 40, 60, 80] 2. [40, 60, 80] 3. [20, 30, 40] 4. [30, 60, 80] 正確答案為 2.（[40, 60, 80]）。列表生成式先以 if x &gt; 15 篩選出 20、30、40，再逐一乘以 2 得到 [40, 60, 80]。
+
+其餘選項：1. 未過濾 10；3. 未乘以 2；4. 計算錯誤。">
+  <td class="num-td"><button type="button" class="num-btn" title="點一下 +1 星號；右鍵 -1 星號"><span class="star-mark">*</span><span class="q-num">1</span></button><div class="sec-tag">單選題</div><div class="star-actions"><button type="button" class="star-dec" title="減少 1 顆星號" aria-label="減少星號">−</button><button type="button" class="star-clear" title="取消此題所有星號" aria-label="取消全部星號">✕</button></div></td>
+  <td class="ans-td"><div class="reveal-box ans-box" tabindex="0" role="button" aria-label="顯示或隱藏答案"><span class="reveal-hint ans-hint">移入看答案</span><span class="reveal-val ans-val">2</span><span class="pin-dot" title="已固定顯示">●</span></div></td>
+  <td class="q-td"><p class="q-prose">執行下列 Python 程式碼後，終端機輸出的結果為何？</p>
+<pre class="q-code"><code>nums = [10, 20, 30, 40]
+res = [x * 2 for x in nums if x &gt; 15]
+print(res)</code></pre>
+<div class="q-opt">1. [20, 40, 60, 80]</div>
+<div class="q-opt">2. [40, 60, 80]</div>
+<div class="q-opt">3. [20, 30, 40]</div>
+<div class="q-opt">4. [30, 60, 80]</div></td>
+  <td class="note-td"><div class="reveal-box note-box" tabindex="0" role="button" aria-label="顯示或隱藏說明"><div class="reveal-hint note-hint">移入看詳解（點擊可固定）</div><div class="reveal-val note-val"><p class="note-p">正確答案為 2.（[40, 60, 80]）。列表生成式先以 if x &gt; 15 篩選出 20、30、40，再逐一乘以 2 得到 [40, 60, 80]。</p>
+<p class="note-p">其餘選項：1. 未過濾 10；3. 未乘以 2；4. 計算錯誤。</p></div></div></td>
+</tr><tr class="sec-divider" data-sec-header="MC"><td colspan="4">第三部分：複選題</td></tr><tr class="q-row is-starred" data-qid="MC-1" data-sec="MC" data-starred="true" data-star-count="2" data-search="mc-1 1 複選題 下列哪兩項屬於監督式學習（supervised learning）的典型任務？（選擇兩項） 1. 根據房屋坪數與地段預測成交價格（迴歸） 2. 依據消費紀錄將顧客自動分群（分群） 3. 判斷電子郵件是否為垃圾信件（分類） 4. 透過主成分分析壓縮資料維度（降維） 正確答案為 1, 3。迴歸（預測連續數值）與分類（預測離散類別）在訓練時皆須提供標註答案（label），屬於監督式學習。
+
+2. 分群與 4. 降維不需預先標註答案，屬於非監督式學習。">
+  <td class="num-td"><button type="button" class="num-btn" title="點一下 +1 星號；右鍵 -1 星號"><span class="star-mark">**</span><span class="q-num">1</span></button><div class="sec-tag">複選題</div><div class="star-actions"><button type="button" class="star-dec" title="減少 1 顆星號" aria-label="減少星號">−</button><button type="button" class="star-clear" title="取消此題所有星號" aria-label="取消全部星號">✕</button></div></td>
+  <td class="ans-td"><div class="reveal-box ans-box" tabindex="0" role="button" aria-label="顯示或隱藏答案"><span class="reveal-hint ans-hint">移入看答案</span><span class="reveal-val ans-val">1,3</span><span class="pin-dot" title="已固定顯示">●</span></div></td>
+  <td class="q-td"><p class="q-prose">下列哪兩項屬於監督式學習（Supervised Learning）的典型任務？（選擇兩項）</p>
+<div class="q-opt">1. 根據房屋坪數與地段預測成交價格（迴歸）</div>
+<div class="q-opt">2. 依據消費紀錄將顧客自動分群（分群）</div>
+<div class="q-opt">3. 判斷電子郵件是否為垃圾信件（分類）</div>
+<div class="q-opt">4. 透過主成分分析壓縮資料維度（降維）</div></td>
+  <td class="note-td"><div class="reveal-box note-box" tabindex="0" role="button" aria-label="顯示或隱藏說明"><div class="reveal-hint note-hint">移入看詳解（點擊可固定）</div><div class="reveal-val note-val"><p class="note-p">正確答案為 1, 3。迴歸（預測連續數值）與分類（預測離散類別）在訓練時皆須提供標註答案（Label），屬於監督式學習。</p>
+<p class="note-p">2. 分群與 4. 降維不需預先標註答案，屬於非監督式學習。</p></div></div></td>
+</tr><tr class="sec-divider" data-sec-header="SUP"><td colspan="4">第四部分：組合是非題</td></tr><tr class="q-row" data-qid="SUP-1" data-sec="SUP" data-starred="false" data-star-count="0" data-search="sup-1 1 組合是非題 關於前端網頁離線互動設計，請判定以下三項陳述： （　）單一 html 檔案一定必須連接外部 cdn 才能使用 css 樣式。 （　）使用 localstorage 可以在瀏覽器重新整理後保留使用者的標記紀錄。 （　）純文字表格在 microsoft word 中支援原生滑鼠懸停自動顯示與隱藏文字。 正確答案為 1. 否 / 2. 是 / 3. 否。
+
+1. 否：將 css 與 javascript 內嵌於 html 即可 100% 離線執行。
+2. 是：localstorage 可在瀏覽器本機保存鍵值資料，重開檔案仍可自動讀取。
+3. 否：microsoft word 不支援原生滑鼠移入變色事件，需轉為 html 才能實現流暢懸停效果。">
+  <td class="num-td"><button type="button" class="num-btn" title="點一下 +1 星號；右鍵 -1 星號"><span class="star-mark"></span><span class="q-num">1</span></button><div class="sec-tag">組合是非題</div><div class="star-actions"><button type="button" class="star-dec" title="減少 1 顆星號" aria-label="減少星號">−</button><button type="button" class="star-clear" title="取消此題所有星號" aria-label="取消全部星號">✕</button></div></td>
+  <td class="ans-td"><div class="reveal-box ans-box" tabindex="0" role="button" aria-label="顯示或隱藏答案"><span class="reveal-hint ans-hint">移入看答案</span><span class="reveal-val ans-val">1.否<br>2.是<br>3.否</span><span class="pin-dot" title="已固定顯示">●</span></div></td>
+  <td class="q-td"><p class="q-prose">關於前端網頁離線互動設計，請判定以下三項陳述：</p>
+<p class="q-prose">（　）單一 HTML 檔案一定必須連接外部 CDN 才能使用 CSS 樣式。</p>
+<p class="q-prose">（　）使用 localStorage 可以在瀏覽器重新整理後保留使用者的標記紀錄。</p>
+<p class="q-prose">（　）純文字表格在 Microsoft Word 中支援原生滑鼠懸停自動顯示與隱藏文字。</p></td>
+  <td class="note-td"><div class="reveal-box note-box" tabindex="0" role="button" aria-label="顯示或隱藏說明"><div class="reveal-hint note-hint">移入看詳解（點擊可固定）</div><div class="reveal-val note-val"><p class="note-p">正確答案為 1. 否 / 2. 是 / 3. 否。</p>
+<p class="note-p">1. 否：將 CSS 與 JavaScript 內嵌於 HTML 即可 100% 離線執行。<br>2. 是：localStorage 可在瀏覽器本機保存鍵值資料，重開檔案仍可自動讀取。<br>3. 否：Microsoft Word 不支援原生滑鼠移入變色事件，需轉為 HTML 才能實現流暢懸停效果。</p></div></div></td>
+</tr></tbody>
+    </table>
+    <div class="empty-state" id="emptyState">找不到符合條件的題目，請調整篩選或搜尋關鍵字。</div>
+  </div>
+</main>
+<script>
+(function () {
+  const STORAGE_KEY = "pdf_quiz_study_kit_demo_v1";
+  const DEFAULT_FILENAME = "demo_interactive.html";
+  let activeSec = "ALL", starOnly = false, multiStarOnly = false, query = "";
+  const secButtons = document.querySelectorAll("#secFilters .btn");
+  const btnStarOnly = document.getElementById("btnStarOnly");
+  const btnMultiStarOnly = document.getElementById("btnMultiStarOnly");
+  const searchInput = document.getElementById("searchInput");
+  const searchClear = document.getElementById("searchClear");
+  const btnShowAllAns = document.getElementById("btnShowAllAns");
+  const btnShowAllNotes = document.getElementById("btnShowAllNotes");
+  const btnResetPins = document.getElementById("btnResetPins");
+  const btnSaveHtml = document.getElementById("btnSaveHtml");
+  const btnResetStars = document.getElementById("btnResetStars");
+  const visibleCountEl = document.getElementById("visibleCount");
+  const headerStarCountEl = document.getElementById("headerStarCount");
+  const starFilterCountEl = document.getElementById("starFilterCount");
+  const multiStarCountEl = document.getElementById("multiStarCount");
+  const saveToastEl = document.getElementById("saveToast");
+  const emptyStateEl = document.getElementById("emptyState");
+  const quizBody = document.getElementById("quizBody");
+  const qRows = Array.from(document.querySelectorAll("tr.q-row"));
+  const secDividers = Array.from(document.querySelectorAll("tr.sec-divider"));
+  let defaultStars = {}, embeddedSavedAt = 0;
+
+  function formatStars(n) { return n <= 0 ? "" : (n <= 4 ? "*".repeat(n) : "★×" + n + " "); }
+  function setRowStarsDOM(row, count) {
+    const n = Math.max(0, Math.floor(Number(count) || 0));
+    row.dataset.starCount = String(n);
+    row.dataset.starred = n > 0 ? "true" : "false";
+    row.classList.toggle("is-starred", n > 0);
+    const m = row.querySelector(".star-mark");
+    if (m) m.textContent = formatStars(n);
+  }
+  function collectStarsMap() {
+    const map = {};
+    for (const r of qRows) { const n = Number(r.dataset.starCount || 0); if (n > 0) map[r.dataset.qid] = n; }
+    return map;
+  }
+  function updateStarCounters() {
+    let st = 0, mt = 0;
+    for (const r of qRows) { const n = Number(r.dataset.starCount || 0); if (n >= 1) st++; if (n >= 2) mt++; }
+    if (headerStarCountEl) headerStarCountEl.textContent = String(st);
+    if (starFilterCountEl) starFilterCountEl.textContent = String(st);
+    if (multiStarCountEl) multiStarCountEl.textContent = String(mt);
+    return st;
+  }
+  function showToast(msg) { if (saveToastEl) saveToastEl.textContent = msg; }
+  function persistLS(map, ts) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ savedAt: ts, stars: map })); return true; } catch (e) { return false; } }
+  function applyStarsMap(map) {
+    const m = map && typeof map === "object" ? map : {};
+    for (const r of qRows) setRowStarsDOM(r, m[r.dataset.qid] || 0);
+    return updateStarCounters();
+  }
+  function loadInitialStars() {
+    let embStars = {};
+    const dEl = document.getElementById("saved-stars-data");
+    if (dEl && dEl.textContent) {
+      try { const p = JSON.parse(dEl.textContent); embeddedSavedAt = typeof p.savedAt === "number" ? p.savedAt : 0; defaultStars = p.defaultStars || {}; embStars = p.stars || defaultStars; } catch (e) {}
+    }
+    let chosen = embStars, fromLs = false;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) { const p = JSON.parse(raw); if (p && typeof p.savedAt === "number" && p.savedAt >= embeddedSavedAt && p.stars) { chosen = p.stars; fromLs = true; } }
+    } catch (e) {}
+    const tot = applyStarsMap(chosen);
+    if (fromLs) showToast("✓ 已自動載入上次星號紀錄（共 " + tot + " 題有星號）");
+  }
+  function updateRowStars(row, nextN) {
+    setRowStarsDOM(row, nextN);
+    const tot = updateStarCounters();
+    applyFilters();
+    const ok = persistLS(collectStarsMap(), Date.now());
+    showToast(ok ? "✓ 已自動儲存星號紀錄（共 " + tot + " 題有星號）" : "⚠ 瀏覽器限制本機自動暫存，請點「保存進度到 HTML 檔」");
+  }
+  function applyFilters() {
+    const q = query.trim().toLowerCase();
+    const visSec = { TF: 0, SC: 0, MC: 0, SUP: 0 };
+    let tot = 0;
+    for (const r of qRows) {
+      const s = r.dataset.sec, cnt = Number(r.dataset.starCount || 0);
+      const show = (activeSec === "ALL" || s === activeSec) && (!starOnly || cnt >= 1) && (!multiStarOnly || cnt >= 2) && (!q || r.dataset.search.includes(q));
+      r.classList.toggle("hidden-row", !show);
+      if (show) { tot++; visSec[s]++; }
+    }
+    for (const d of secDividers) d.classList.toggle("hidden-row", visSec[d.dataset.secHeader] === 0);
+    visibleCountEl.textContent = String(tot);
+    emptyStateEl.classList.toggle("visible", tot === 0);
+  }
+  secButtons.forEach((b) => b.addEventListener("click", () => { activeSec = b.dataset.sec; secButtons.forEach((x) => x.classList.toggle("active", x === b)); applyFilters(); }));
+  btnStarOnly.addEventListener("click", () => { starOnly = !starOnly; if (starOnly) { multiStarOnly = false; btnMultiStarOnly.classList.remove("active"); } btnStarOnly.classList.toggle("active", starOnly); applyFilters(); });
+  btnMultiStarOnly.addEventListener("click", () => { multiStarOnly = !multiStarOnly; if (multiStarOnly) { starOnly = false; btnStarOnly.classList.remove("active"); } btnMultiStarOnly.classList.toggle("active", multiStarOnly); applyFilters(); });
+  searchInput.addEventListener("input", () => { query = searchInput.value; searchClear.classList.toggle("visible", query.length > 0); applyFilters(); });
+  searchClear.addEventListener("click", () => { searchInput.value = ""; query = ""; searchClear.classList.remove("visible"); applyFilters(); searchInput.focus(); });
+  btnShowAllAns.addEventListener("click", () => { const on = document.body.classList.toggle("show-all-answers"); btnShowAllAns.classList.toggle("active", on); btnShowAllAns.textContent = on ? "隱藏全部答案" : "顯示全部答案"; });
+  btnShowAllNotes.addEventListener("click", () => { const on = document.body.classList.toggle("show-all-notes"); btnShowAllNotes.classList.toggle("active", on); btnShowAllNotes.textContent = on ? "隱藏全部說明" : "顯示全部說明"; });
+  btnResetPins.addEventListener("click", () => document.querySelectorAll(".reveal-box.pinned").forEach((el) => el.classList.remove("pinned")));
+  btnResetStars.addEventListener("click", () => {
+    if (!confirm("確定要還原為預設星號標記嗎？這會清除您目前自訂的星號紀錄。")) return;
+    const tot = applyStarsMap(defaultStars);
+    applyFilters();
+    persistLS(collectStarsMap(), Date.now());
+    showToast("↺ 已還原為預設星號標記（共 " + tot + " 題）");
+  });
+  btnSaveHtml.addEventListener("click", async () => {
+    const now = Date.now(), cur = collectStarsMap();
+    persistLS(cur, now);
+    const payload = JSON.stringify({ savedAt: now, defaultStars, stars: cur }).replace(/<\//g, "<\\/");
+    const liveEl = document.getElementById("saved-stars-data");
+    if (liveEl) liveEl.textContent = payload;
+    const clone = document.documentElement.cloneNode(true);
+    const cb = clone.querySelector("body"); if (cb) cb.classList.remove("show-all-answers", "show-all-notes");
+    const cs = clone.querySelector("#searchInput"); if (cs) { cs.value = ""; cs.removeAttribute("value"); }
+    const cc = clone.querySelector("#searchClear"); if (cc) cc.classList.remove("visible");
+    clone.querySelectorAll("#secFilters .btn").forEach((b) => b.classList.toggle("active", b.dataset.sec === "ALL"));
+    ["#btnStarOnly", "#btnMultiStarOnly", "#btnShowAllAns", "#btnShowAllNotes"].forEach((s) => { const e = clone.querySelector(s); if (e) e.classList.remove("active"); });
+    const ca = clone.querySelector("#btnShowAllAns"); if (ca) ca.textContent = "顯示全部答案";
+    const cn = clone.querySelector("#btnShowAllNotes"); if (cn) cn.textContent = "顯示全部說明";
+    clone.querySelectorAll(".reveal-box.pinned").forEach((e) => e.classList.remove("pinned"));
+    clone.querySelectorAll("tr.q-row, tr.sec-divider").forEach((e) => e.classList.remove("hidden-row"));
+    const ce = clone.querySelector("#emptyState"); if (ce) ce.classList.remove("visible");
+    const cv = clone.querySelector("#visibleCount"); if (cv) cv.textContent = String(qRows.length);
+    const ct = clone.querySelector("#saveToast"); if (ct) ct.textContent = "";
+    const cd = clone.querySelector("#saved-stars-data"); if (cd) cd.textContent = payload;
+    const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+    if (typeof window.showSaveFilePicker === "function") {
+      try {
+        const h = await window.showSaveFilePicker({ suggestedName: DEFAULT_FILENAME, types: [{ description: "HTML 網頁檔", accept: { "text/html": [".html"] } }] });
+        const w = await h.createWritable(); await w.write(fullHtml); await w.close();
+        showToast("✓ 已將最新星號進度寫入 HTML 檔！"); return;
+      } catch (err) { if (err && err.name === "AbortError") return; }
+    }
+    const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = DEFAULT_FILENAME;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("✓ 已匯出含最新星號進度的 HTML 檔！");
+  });
+  quizBody.addEventListener("click", (e) => {
+    const nb = e.target.closest(".num-btn"); if (nb) { updateRowStars(nb.closest("tr.q-row"), Number(nb.closest("tr.q-row").dataset.starCount || 0) + 1); return; }
+    const db = e.target.closest(".star-dec"); if (db) { updateRowStars(db.closest("tr.q-row"), Number(db.closest("tr.q-row").dataset.starCount || 0) - 1); return; }
+    const cb = e.target.closest(".star-clear"); if (cb) { updateRowStars(cb.closest("tr.q-row"), 0); return; }
+    const box = e.target.closest(".reveal-box"); if (!box) return;
+    const sel = window.getSelection(); if (sel && sel.toString().length > 0) return;
+    box.classList.toggle("pinned");
+  });
+  quizBody.addEventListener("contextmenu", (e) => {
+    const nb = e.target.closest(".num-btn"); if (!nb) return;
+    e.preventDefault();
+    const r = nb.closest("tr.q-row"); if (r) updateRowStars(r, Number(r.dataset.starCount || 0) - 1);
+  });
+  quizBody.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const box = e.target.closest(".reveal-box"); if (!box) return;
+    e.preventDefault(); box.classList.toggle("pinned");
+  });
+  loadInitialStars();
+  applyFilters();
+})();
+</script>
+</body>
+</html>
